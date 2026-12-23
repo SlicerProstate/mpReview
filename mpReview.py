@@ -645,7 +645,7 @@ class mpReviewWidget(ScriptedLoadableModuleWidget, ModuleWidgetMixin):
     filter_proxy_model.setFilterKeyColumn(1)
     
     self.studiesFilterLine = qt.QLineEdit()
-    self.studiesFilterLine.textChanged.connect(filter_proxy_model.setFilterRegExp)
+    self.studiesFilterLine.textChanged.connect(filter_proxy_model.setFilterRegularExpression)
     studiesGroupBoxLayout.addWidget(self.studiesFilterLine)
     
     studiesGroupBoxLayout.addWidget(self.studiesView)
@@ -807,7 +807,7 @@ class mpReviewWidget(ScriptedLoadableModuleWidget, ModuleWidgetMixin):
     self.saveButton.connect('clicked()', self.onSaveClicked)
     for orientation in self.orientations:
       self.orientationButtons[orientation].connect("clicked()", lambda o=orientation: self.setOrientation(o))
-    self.viewButtonGroup.connect('buttonClicked(int)', self.onViewUpdateRequested)
+    self.viewButtonGroup.connect('idClicked(int)', self.onViewUpdateRequested)
 
     self.enableJumpToROI.connect('toggled(bool)', self.editorWidget.setJumpToSelectedSegmentEnabled)
 
